@@ -1,0 +1,72 @@
+body {
+    background-color: #e0e0e0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: #ffffff;
+    width: 450px;
+    padding: 30px;
+    border-top: 8px solid #d32f2f; /* Rojo UVM */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    border-radius: 8px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: #333;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.text-block {
+    margin: 15px 0;
+}
+
+.text-block h3 {
+    font-size: 0.8rem;
+    color: #d32f2f;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.text-block p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 5px 0;
+}
+
+.logo-container img {
+    width: 150px;
+    margin: 20px 0;
+}
+
+/* Animación de la Marquesina */
+.footer-marquee {
+    background: #333;
+    color: #fff;
+    padding: 8px 0;
+    overflow: hidden;
+    margin-top: 25px;
+    border-radius: 4px;
+}
+
+.marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    font-size: 0.9rem;
+    animation: move-text 12s linear infinite;
+}
+
+@keyframes move-text {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
