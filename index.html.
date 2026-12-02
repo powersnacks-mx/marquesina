@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Snacks | Brownies Proteicos Artesanales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    .zoom-container { overflow: hidden; }
+    .zoom-img { transition: transform 0.35s ease; transform-origin: center center; }
+    .zoom-container:hover .zoom-img { transform: scale(1.65); cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-amber-900 text-amber-50 flex items-center justify-center font-extrabold text-lg">PS</span>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-stone-900 block leading-none">Power Snacks</span>
+          <span class="text-[11px] text-amber-800 font-medium">High-Protein Bakery</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="#producto" class="hover:text-amber-900 transition">Producto y Zoom</a>
+        <a href="#nutricion" class="hover:text-amber-900 transition">Tabla Nutrimental</a>
+        <a href="#tienda" class="hover:text-amber-900 transition">Paquetes</a>
+        <a href="#blog" class="hover:text-amber-900 transition">Blog Fitness</a>
+        <a href="#opiniones" class="hover:text-amber-900 transition">Opiniones</a>
+      </nav>
+
+      <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-amber-900 hover:bg-amber-950 text-white text-sm font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span>Carrito</span>
+        <span id="cart-badge" class="bg-amber-400 text-stone-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="bg-gradient-to-br from-stone-900 via-amber-950 to-stone-900 text-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          18 g de Proteína · Sin Azúcar Refinada · Horneado Artesanal
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          El antojo dulce que sí cuadra con tus <span class="text-amber-400">macros</span>.
+        </h1>
+        <p class="text-stone-300 text-base md:text-lg mb-8 leading-relaxed">
+          Brownies de doble cacao formulados para estudiantes y deportistas. Textura húmeda de repostería real con proteína de suero de leche aislada y avena integral.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#tienda" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold px-6 py-3.5 rounded-xl transition">
+            Armar mi pedido
+          </a>
+          <a href="#nutricion" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition border border-white/15">
+            Ver tabla nutrimental
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10 text-center md:text-left">
+          <div>
+            <p class="text-2xl font-extrabold text-amber-400">18 g</p>
+            <p class="text-xs text-stone-400">Proteína por pieza</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-amber-400">210 kcal</p>
+            <p class="text-xs text-stone-400">Energía limpia</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-amber-400">0 g</p>
+            <p class="text-xs text-stone-400">Azúcares añadidos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-stone-800">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80" alt="Brownie Proteico Power Snacks" class="w-full h-[380px] object-cover" />
+        </div>
+        <div class="absolute -bottom-5 left-5 right-5 md:right-auto bg-white text-stone-900 p-4 rounded-2xl shadow-xl border border-stone-100 flex items-center gap-3">
+          <span class="text-2xl">🍫</span>
+          <div>
+            <p class="text-xs font-bold text-amber-900 uppercase">Cupón de primera compra</p>
+            <p class="text-sm font-semibold">Usa <span class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded font-mono font-bold">POWER15</span> en tu carrito</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA DETALLADA DEL PRODUCTO + LUPA / ZOOM -->
+  <section id="producto" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Inspección de Producto</span>
+      <h2 class="text-3xl font-extrabold text-stone-900 mt-1">Conoce nuestro Brownie por dentro</h2>
+      <p class="text-stone-600 mt-2">Pasa el cursor sobre la fotografía para hacer zoom detallado o cambia la vista para ver la textura, corte y empaque.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Galería con lupa interactiva -->
+      <div class="lg:col-span-7 space-y-4">
+        <div id="zoom-box" onmousemove="zoomImage(event)" onmouseleave="resetZoom()" class="zoom-container relative rounded-3xl bg-stone-200 border border-stone-200 h-[360px] md:h-[430px] shadow-sm">
+          <img id="main-product-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1100&q=85" alt="Vista detallada del brownie" class="zoom-img w-full h-full object-cover" />
+          <span class="absolute bottom-3 right-3 bg-stone-900/80 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur pointer-events-none">
+            🔍 Pasa el mouse o haz clic para ampliar
+          </span>
+        </div>
+
+        <!-- Miniaturas -->
+        <div class="grid grid-cols-3 gap-3">
+          <button onclick="changePhoto('https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1100&q=85', 'Textura exterior crujiente con trozos de cacao 70% sin azúcar.')" class="rounded-2xl overflow-hidden border-2 border-amber-800 h-24 focus:outline-none">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=75" alt="Vista 1" class="w-full h-full object-cover" />
+          </button>
+          <button onclick="changePhoto('https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=1100&q=85', 'Corte interior húmedo tipo fudge elaborado con harina de avena y whey protein.')" class="rounded-2xl overflow-hidden border-2 border-transparent hover:border-amber-600 h-24 focus:outline-none">
+            <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=400&q=75" alt="Vista 2" class="w-full h-full object-cover" />
+          </button>
+          <button onclick="changePhoto('https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=1100&q=85', 'Porción individual de 75 g lista para llevar en tu mochila al gym o a clases.')" class="rounded-2xl overflow-hidden border-2 border-transparent hover:border-amber-600 h-24 focus:outline-none">
+            <img src="https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=400&q=75" alt="Vista 3" class="w-full h-full object-cover" />
+          </button>
+        </div>
+        <p id="photo-caption" class="text-sm text-stone-600 italic bg-white p-3 rounded-xl border border-stone-200">
+          Textura exterior crujiente con trozos de cacao 70% sin azúcar.
+        </p>
+      </div>
+
+      <!-- Ingredientes y ficha técnica -->
+      <div class="lg:col-span-5 bg-white p-6 md:p-8 rounded-3xl border border-stone-200 shadow-sm space-y-6">
+        <div>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Fórmula Limpia · 75 g por pieza</span>
+          <h3 class="text-2xl font-extrabold text-stone-900 mt-3">Power Brownie Doble Cacao</h3>
+          <p class="text-stone-600 text-sm mt-2 leading-relaxed">
+            Diseñado como snack post-entrenamiento o colación entre clases. Aporta proteína de rápida y media absorción sin picos de glucosa.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wide text-stone-900 mb-2">¿Qué contiene exactamente? (Ingredientes)</h4>
+          <ul class="space-y-2 text-sm text-stone-700">
+            <li class="flex items-start gap-2"><span class="text-amber-700 font-bold">•</span> <span><strong>Proteína aislada de suero de leche (Whey Isolate):</strong> 20 g por porción cruda para síntesis muscular.</span></li>
+            <li class="flex items-start gap-2"><span class="text-amber-700 font-bold">•</span> <span><strong>Harina de avena integral:</strong> Carbohidratos complejos de liberación sostenida y fibra.</span></li>
+            <li class="flex items-start gap-2"><span class="text-amber-700 font-bold">•</span> <span><strong>Cacao alcalino natural + chispas 70% cacao:</strong> Antioxidantes y sabor intenso a chocolate.</span></li>
+            <li class="flex items-start gap-2"><span class="text-amber-700 font-bold">•</span> <span><strong>Clara de huevo pasteurizada y yogurt griego natural:</strong> Aportan humedad sin usar mantequilla ni aceites refinados.</span></li>
+            <li class="flex items-start gap-2"><span class="text-amber-700 font-bold">•</span> <span><strong>Endulzante natural (Monk Fruit y Eritritol):</strong> Dulzor exacto con 0 calorías glucémicas.</span></li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-stone-500 block">Precio individual</span>
+            <span class="text-2xl font-extrabold text-stone-900">$38 MXN</span>
+          </div>
+          <button onclick="addToCart('Power Brownie Individual (1 pza)', 38)" class="bg-amber-900 hover:bg-amber-950 text-white font-semibold px-5 py-3 rounded-xl transition">
+            + Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIVALENCIA NUTRIMENTAL Y COMPARATIVA -->
+  <section id="nutricion" class="py-16 bg-white border-y border-stone-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Transparencia Total</span>
+        <h2 class="text-3xl font-extrabold text-stone-900 mt-1">Información y Equivalencia Nutrimental</h2>
+        <p class="text-stone-600 mt-2">Valores calculados por porción de 1 brownie (75 g) y su equivalencia práctica dentro de tu plan de alimentación diario.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Tabla Nutrimental Oficial -->
+        <div class="bg-stone-50 p-6 rounded-3xl border-2 border-stone-900">
+          <h3 class="text-xl font-black border-b-4 border-stone-900 pb-2">Declaración Nutrimental</h3>
+          <p class="text-xs text-stone-600 border-b border-stone-300 py-1.5">Tamaño de porción: <strong>1 pieza (75 g)</strong></p>
+          <div class="divide-y divide-stone-300 text-sm">
+            <div class="py-2 flex justify-between font-extrabold text-base">
+              <span>Contenido energético</span>
+              <span>210 kcal</span>
+            </div>
+            <div class="py-2 flex justify-between font-bold text-amber-900">
+              <span>Proteínas</span>
+              <span>18.0 g</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Grasas totales</span>
+              <span>5.2 g</span>
+            </div>
+            <div class="py-1.5 pl-4 flex justify-between text-xs text-stone-600">
+              <span>Grasas saturadas</span>
+              <span>1.8 g</span>
+            </div>
+            <div class="py-1.5 pl-4 flex justify-between text-xs text-stone-600">
+              <span>Grasas trans</span>
+              <span>0 mg</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Hidratos de carbono disponibles</span>
+              <span>21.5 g</span>
+            </div>
+            <div class="py-1.5 pl-4 flex justify-between text-xs text-stone-600">
+              <span>Azúcares añadidos</span>
+              <span>0 g</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Fibra dietética</span>
+              <span>4.5 g</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>Sodio</span>
+              <span>115 mg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equivalencias en alimentos reales -->
+        <div class="bg-amber-50/70 p-6 rounded-3xl border border-amber-200 flex flex-col justify-between">
+          <div>
+            <span class="bg-amber-900 text-white text-xs font-bold px-2.5 py-1 rounded-full">Equivalencia en Macros</span>
+            <h3 class="text-xl font-extrabold text-stone-900 mt-3 mb-2">¿A qué equivale 1 Power Brownie?</h3>
+            <p class="text-sm text-stone-600 mb-4">Si cuentas macronutrientes o usas sistema de equivalentes, una pieza sustituye:</p>
+            <ul class="space-y-3 text-sm">
+              <li class="bg-white p-3 rounded-2xl border border-amber-100 flex items-center gap-3">
+                <span class="text-xl">🍗</span>
+                <div>
+                  <strong class="block text-stone-900">Proteína equivalente a:</strong>
+                  <span class="text-stone-600">75 g de pechuga de pollo cocida o 3 huevos enteros.</span>
+                </div>
+              </li>
+              <li class="bg-white p-3 rounded-2xl border border-amber-100 flex items-center gap-3">
+                <span class="text-xl">🥣</span>
+                <div>
+                  <strong class="block text-stone-900">Carbohidratos equivalentes a:</strong>
+                  <span class="text-stone-600">1/3 taza de avena cocida (1 ración de cereal sin grasa).</span>
+                </div>
+              </li>
+              <li class="bg-white p-3 rounded-2xl border border-amber-100 flex items-center gap-3">
+                <span class="text-xl">🥑</span>
+                <div>
+                  <strong class="block text-stone-900">Grasas saludables equivalentes a:</strong>
+                  <span class="text-stone-600">1 cucharadita de crema de cacahuate natural.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Comparativa vs Brownie Comercial -->
+        <div class="bg-stone-900 text-white p-6 rounded-3xl flex flex-col justify-between">
+          <div>
+            <span class="bg-amber-400 text-stone-950 text-xs font-bold px-2.5 py-1 rounded-full">Comparativa Real</span>
+            <h3 class="text-xl font-extrabold mt-3 mb-4">Power Snacks vs. Brownie Comercial</h3>
+            <div class="space-y-4 text-sm">
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <div class="flex justify-between font-bold mb-1">
+                  <span>Proteína</span>
+                  <span class="text-amber-400">18 g vs. 3 g</span>
+                </div>
+                <p class="text-xs text-stone-300">6 veces más proteína para recuperación muscular.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <div class="flex justify-between font-bold mb-1">
+                  <span>Azúcar refinada</span>
+                  <span class="text-emerald-400">0 g vs. 28 g</span>
+                </div>
+                <p class="text-xs text-stone-300">Evita fatiga y picos de insulina después de entrenar.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <div class="flex justify-between font-bold mb-1">
+                  <span>Calorías totales</span>
+                  <span class="text-amber-400">210 vs. 390 kcal</span>
+                </div>
+                <p class="text-xs text-stone-300">Casi la mitad de calorías con mayor saciedad.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO / TIENDA CON CARRITO -->
+  <section id="tienda" class="py-16 max-w-6xl mx-auto px-4">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Pedidos Semanales</span>
+      <h2 class="text-3xl font-extrabold text-stone-900 mt-1">Elige tu presentación</h2>
+      <p class="text-stone-600 mt-2">Horneamos sobre pedido para garantizar frescura. Agrega tus paquetes al carrito y aplica el código <strong>POWER15</strong>.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Producto 1 -->
+      <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm flex flex-col justify-between">
+        <div>
+          <img src="https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=700&q=80" alt="Pieza Individual" class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-stone-500">Para probar</span>
+            <h3 class="text-xl font-extrabold mt-1">Power Brownie Individual</h3>
+            <p class="text-sm text-stone-600 mt-2">1 pieza de 75 g sellada al vacío. Ideal para llevar en tu mochila antes o después del gimnasio.</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-stone-100">
+          <span class="text-2xl font-extrabold">$38 <span class="text-xs font-normal text-stone-500">MXN</span></span>
+          <button onclick="addToCart('Power Brownie Individual (1 pza)', 38)" class="bg-stone-900 hover:bg-amber-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Producto 2 (Destacado) -->
+      <div class="bg-white rounded-3xl border-2 border-amber-800 overflow-hidden shadow-md flex flex-col justify-between relative">
+        <span class="absolute top-3 right-3 bg-amber-400 text-stone-950 text-xs font-extrabold px-3 py-1 rounded-full">Más vendido</span>
+        <div>
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Caja Semanal 5 piezas" class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-amber-800">90 g de proteína total</span>
+            <h3 class="text-xl font-extrabold mt-1">Caja Semanal Gym (5 piezas)</h3>
+            <p class="text-sm text-stone-600 mt-2">Cubre tus 5 días de entrenamiento de lunes a viernes. Incluye combinaciones de doble cacao y crema de cacahuate.</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-stone-100">
+          <div>
+            <span class="text-xs line-through text-stone-400 block">$190 MXN</span>
+            <span class="text-2xl font-extrabold text-amber-900">$170 <span class="text-xs font-normal text-stone-500">MXN</span></span>
+          </div>
+          <button onclick="addToCart('Caja Semanal Gym (5 pzas)', 170)" class="bg-amber-900 hover:bg-amber-950 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm flex flex-col justify-between">
+        <div>
+          <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=700&q=80" alt="Pack Duo" class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-stone-500">Para compartir o volumen</span>
+            <h3 class="text-xl font-extrabold mt-1">Pack Dúo / Volumen (10 piezas)</h3>
+            <p class="text-sm text-stone-600 mt-2">180 g de proteína en total. Perfecto para etapa de volumen limpio o para compartir con tu gymbro.</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-stone-100">
+          <div>
+            <span class="text-xs line-through text-stone-400 block">$380 MXN</span>
+            <span class="text-2xl font-extrabold">$320 <span class="text-xs font-normal text-stone-500">MXN</span></span>
+          </div>
+          <button onclick="addToCart('Pack Volumen (10 pzas)', 320)" class="bg-stone-900 hover:bg-amber-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG FITNESS -->
+  <section id="blog" class="py-16 bg-stone-100 border-y border-stone-200">
+    <div class="max-w-4xl mx-auto px-4">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Blog Power Snacks</span>
+      <h2 class="text-3xl font-extrabold text-stone-900 mt-1 mb-6">¿Cuánta proteína necesitas después de entrenar y cómo cubrirla sin azúcar refinada?</h2>
+      <div class="bg-white p-6 md:p-8 rounded-3xl border border-stone-200 space-y-4 text-stone-700 leading-relaxed text-sm md:text-base">
+        <p>
+          Al terminar una sesión de pesas o ejercicio intenso, tus fibras musculares necesitan aminoácidos disponibles para iniciar su reparación. Para la mayoría de estudiantes y deportistas recreativos, una ingesta de entre <strong>1.6 g y 2.0 g de proteína por kilogramo de peso corporal al día</strong> repartida en 3 a 4 comidas es suficiente para optimizar la recuperación.
+        </p>
+        <p>
+          El error más común después de salir del gimnasio es recurrir a galletas o panadería comercial por falta de tiempo: aportan más de 25 g de azúcar añadida y apenas 3 g de proteína. Integrar opciones prácticas como un <strong>Power Brownie (18 g de proteína y 0 g de azúcar añadida)</strong> permite cumplir tu meta diaria sin descuidar tus calorías.
+        </p>
+        <div class="pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
+          <span>Lectura recomendada: <a href="https://www.vitonica.com/proteinas/cuanta-proteina-necesitas-al-dia-como-repartirla-para-ganar-musculo" target="_blank" class="text-amber-800 underline font-semibold">Guía científica sobre ingesta de proteínas en Vitónica →</a></span>
+          <span class="font-semibold text-stone-700">Equipo Power Snacks</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE OPINIONES / RESEÑAS INTERACTIVA -->
+  <section id="opiniones" class="py-16 max-w-6xl mx-auto px-4">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <!-- Formulario para dejar opinión -->
+      <div class="lg:col-span-5 bg-white p-6 md:p-8 rounded-3xl border border-stone-200 shadow-sm h-fit">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Tu opinión cuenta</span>
+        <h2 class="text-2xl font-extrabold text-stone-900 mt-1 mb-4">Déjanos tu reseña</h2>
+        <form onsubmit="addReview(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Tu nombre</label>
+            <input id="rev-name" type="text" required placeholder="Ej. Carlos Mendoza" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-amber-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Calificación</label>
+            <select id="rev-stars" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-amber-800">
+              <option value="5">★★★★★ (5/5 - Excelente)</option>
+              <option value="4">★★★★☆ (4/5 - Muy bueno)</option>
+              <option value="3">★★★☆☆ (3/5 - Bueno)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Comentario</label>
+            <textarea id="rev-text" rows="3" required placeholder="¿Qué te pareció el sabor, la textura o el aporte de proteína?" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-amber-800"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-amber-900 hover:bg-amber-950 text-white font-bold py-3 rounded-xl transition">
+            Publicar opinión
+          </button>
+        </form>
+      </div>
+
+      <!-- Listado de reseñas -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-2xl font-extrabold text-stone-900">Lo que dicen nuestros clientes</h3>
+          <span class="text-sm font-bold text-amber-800">★ 4.9 / 5.0</span>
+        </div>
+        <div id="reviews-list" class="space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-stone-200">
+            <div class="flex justify-between items-center mb-1">
+              <strong class="text-stone-900 text-sm">Fernanda Ruiz · Estudiante UVM</strong>
+              <span class="text-amber-500 text-sm">★★★★★</span>
+            </div>
+            <p class="text-stone-600 text-sm">No sabe nada a proteína en polvo, tiene textura de brownie real. Me salva en las tardes antes de ir a entrenar.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-stone-200">
+            <div class="flex justify-between items-center mb-1">
+              <strong class="text-stone-900 text-sm">Diego Torres · Gimnasio Texcoco</strong>
+              <span class="text-amber-500 text-sm">★★★★★</span>
+            </div>
+            <p class="text-stone-600 text-sm">Pido la caja semanal de 5 piezas cada lunes. Con 18 g de proteína y 210 calorías me cuadra perfecto en definición.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-950 text-stone-400 py-10 text-sm">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <span class="font-extrabold text-white text-base">Power Snacks</span>
+        <p class="text-xs mt-1">Proyecto emprendedor · Sebastián Suárez Garrido & José Roberto Vasquez Garcia</p>
+      </div>
+      <p class="text-xs">Texcoco, Estado de México · Pedidos vía Instagram @powersnacks.mx</p>
+    </div>
+  </footer>
+
+  <!-- DRAWER CARRITO DE COMPRAS -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between p-6">
+      <div>
+        <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+          <h3 class="text-xl font-extrabold text-stone-900">Tu Carrito</h3>
+          <button onclick="toggleCart()" class="text-stone-500 hover:text-stone-900 text-xl font-bold">✕</button>
+        </div>
+        <div id="cart-items" class="py-4 space-y-3 max-h-[45vh] overflow-y-auto">
+          <p class="text-sm text-stone-500 text-center py-8">Tu carrito está vacío. Agrega un brownie para empezar.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-200 pt-4 space-y-3">
+        <!-- Cupón -->
+        <div class="flex gap-2">
+          <input id="coupon-input" type="text" placeholder="Código (ej. POWER15)" class="flex-1 px-3 py-2 border border-stone-300 rounded-xl text-sm uppercase" />
+          <button onclick="applyCoupon()" class="bg-stone-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Aplicar</button>
+        </div>
+        <p id="coupon-msg" class="text-xs text-emerald-700 font-semibold hidden"></p>
+
+        <div class="flex justify-between text-base font-extrabold pt-2">
+          <span>Total a pagar:</span>
+          <span id="cart-total">$0 MXN</span>
+        </div>
+
+        <button onclick="checkoutOrder()" class="w-full bg-amber-900 hover:bg-amber-950 text-white font-bold py-3.5 rounded-xl transition">
+          Confirmar pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    let discount = 0;
+
+    // Galería y lupa
+    function changePhoto(url, caption) {
+      document.getElementById('main-product-img').src = url;
+      document.getElementById('photo-caption').textContent = caption;
+    }
+
+    function zoomImage(e) {
+      const box = document.getElementById('zoom-box');
+      const img = document.getElementById('main-product-img');
+      const rect = box.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+    }
+
+    function resetZoom() {
+      const img = document.getElementById('main-product-img');
+      img.style.transformOrigin = 'center center';
+    }
+
+    // Carrito
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      renderCart();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const msg = document.getElementById('coupon-msg');
+      if (code === 'POWER15') {
+        discount = 0.15;
+        msg.textContent = '¡Cupón POWER15 aplicado! 15% de descuento.';
+        msg.className = 'text-xs text-emerald-700 font-semibold block';
+      } else {
+        discount = 0;
+        msg.textContent = 'Código no válido. Prueba con POWER15.';
+        msg.className = 'text-xs text-red-600 font-semibold block';
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const badge = document.getElementById('cart-badge');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalQty;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-sm text-stone-500 text-center py-8">Tu carrito está vacío. Agrega un brownie para empezar.</p>';
+        totalEl.textContent = '$0 MXN';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        subtotal += item.price * item.qty;
+        return `
+          <div class="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-200">
+            <div>
+              <p class="text-sm font-bold text-stone-900">${item.name}</p>
+              <p class="text-xs text-stone-500">$${item.price} MXN c/u</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 font-bold">-</button>
+              <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const finalTotal = Math.round(subtotal * (1 - discount));
+      totalEl.textContent = `$${finalTotal} MXN`;
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        alert('Agrega al menos un producto al carrito primero.');
+        return;
+      }
+      alert('¡Pedido de prueba registrado con éxito! En la versión final este botón conectará directamente con WhatsApp o pasarela de pago.');
+      cart = [];
+      discount = 0;
+      renderCart();
+      toggleCart();
+    }
+
+    // Opiniones
+    function addReview(e) {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const starsCount = parseInt(document.getElementById('rev-stars').value, 10);
+      const text = document.getElementById('rev-text').value.trim();
+      const starsStr = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+
+      const list = document.getElementById('reviews-list');
+      const card = document.createElement('div');
+      card.className = 'bg-white p-5 rounded-2xl border border-amber-200 shadow-xs';
+      card.innerHTML = `
+        <div class="flex justify-between items-center mb-1">
+          <strong class="text-stone-900 text-sm">${name} · Cliente Verificado</strong>
+          <span class="text-amber-500 text-sm">${starsStr}</span>
+        </div>
+        <p class="text-stone-600 text-sm">${text}</p>
+      `;
+      list.prepend(card);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
